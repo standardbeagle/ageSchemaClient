@@ -83,25 +83,20 @@ describe('Getting Started Guide Integration Tests', () => {
       }
 
       // Use environment variables from .env.test for connection configuration
-      const testClient = new AgeSchemaClient({
-        connection: {
-          host: process.env.PGHOST || 'localhost',
-          port: parseInt(process.env.PGPORT || '5432', 10),
-          database: process.env.PGDATABASE || 'age-integration',
-          user: process.env.PGUSER || 'age',
-          password: process.env.PGPASSWORD || 'agepassword',
-          pgOptions: {
-            searchPath: 'ag_catalog, "$user", public',
-            applicationName: 'ageSchemaClient-getting-started-test',
-          },
-        },
-        schema: {
-          // Schema configuration for testing
+      const connectionManager = new PgConnectionManager({
+        host: process.env.PGHOST || 'localhost',
+        port: parseInt(process.env.PGPORT || '5432', 10),
+        database: process.env.PGDATABASE || 'age-integration',
+        user: process.env.PGUSER || 'age',
+        password: process.env.PGPASSWORD || 'agepassword',
+        pgOptions: {
+          searchPath: 'ag_catalog, "$user", public',
+          applicationName: 'ageSchemaClient-getting-started-test',
         },
       });
 
-      expect(testClient).toBeDefined();
-      expect(testClient).toBeInstanceOf(AgeSchemaClient);
+      expect(connectionManager).toBeDefined();
+      expect(connectionManager).toBeInstanceOf(PgConnectionManager);
     });
 
     it('should verify connection works', async () => {
